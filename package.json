@@ -97,7 +97,7 @@
             "constant.language.python"
           ],
           "string.documentation": [
-            "string.quoted.docstring.multi.python"
+            "string.quoted.docstring"
           ]
         }
       }
