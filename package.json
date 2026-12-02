@@ -95,9 +95,6 @@
           ],
           "builtinConstant": [
             "constant.language.python"
-          ],
-          "string.documentation": [
-            "string.quoted.docstring"
           ]
         }
       }
