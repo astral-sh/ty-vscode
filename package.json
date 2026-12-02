@@ -74,6 +74,22 @@
     "tests": "vscode-test"
   },
   "contributes": {
+    "semanticTokenModifiers": [
+      {
+        "id": "escapeSequence",
+        "description": "A backslash escape sequence in a Python string or bytes literal."
+      }
+    ],
+    "semanticTokenScopes": [
+      {
+        "language": "python",
+        "scopes": {
+          "string.escapeSequence": [
+            "constant.character.escape.python"
+          ]
+        }
+      }
+    ],
     "configuration": {
       "properties": {
         "ty.configuration": {
