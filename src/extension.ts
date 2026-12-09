@@ -1,6 +1,6 @@
 import * as vscode from "vscode";
 import type { LanguageClient } from "vscode-languageclient/node";
-import { DidChangeConfigurationNotification } from "vscode-languageclient";
+import { DidChangeConfigurationNotification, State } from "vscode-languageclient";
 import { createServerOutputChannel, LazyOutputChannel, logger } from "./common/logger";
 import {
   getEnvironmentProvider,
@@ -137,7 +137,18 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   const runServer = async () => {
     if (serverState != null) {
-      await stopServer(serverState.client);
+      const client = serverState.client;
+      try {
+        await stopServer(client);
+      } catch (error) {
+        // Only start a new server if the old client is stopped; it kills the old process itself.
+        if (client.state !== State.Stopped && client.state !== State.StartFailed) {
+          throw error;
+        }
+        logger.warn(
+          `Failed to stop ${serverName} language server; starting a new one anyway: ${error}`,
+        );
+      }
       serverState = null;
     }
     fullDiagnosticProvider.clear();

@@ -479,8 +479,11 @@ export async function startServer(
 
 export async function stopServer(lsClient: LanguageClient): Promise<void> {
   logger.info("Stopping ty language server.");
-  await lsClient.stop();
-  dispose();
+  try {
+    await lsClient.stop();
+  } finally {
+    dispose();
+  }
 }
 
 function dispose(): void {
