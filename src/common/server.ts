@@ -481,9 +481,15 @@ export async function stopServer(lsClient: LanguageClient): Promise<void> {
   logger.info("Stopping ty language server.");
   try {
     await lsClient.stop();
-  } finally {
-    dispose();
+  } catch (error) {
+    // If ty takes too long to reply to the shutdown request, stop() rejects
+    // but the client still enters State.Stopped. Rethrowing in that case
+    // would abort the restart and leave the editor without a working client.
+    if (lsClient.state !== State.Stopped) {
+      throw error;
+    }
   }
+  dispose();
 }
 
 function dispose(): void {
