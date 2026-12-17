@@ -136,24 +136,25 @@ function getOptionalGlobalValue<T>(config: WorkspaceConfiguration, key: string):
   return inspect?.globalValue;
 }
 
-export function checkIfConfigurationChanged(
-  e: ConfigurationChangeEvent,
-  namespace: string,
-): boolean {
-  // If you add a new setting here, make sure to also add it to `SETTING_SUPPORTED_SINCE`.
+export function startupSettingsChanged(e: ConfigurationChangeEvent, namespace: string): boolean {
   const settings = [
     `${namespace}.importStrategy`,
     `${namespace}.interpreter`,
     `${namespace}.path`,
     `${namespace}.logLevel`,
     `${namespace}.logFile`,
+    `${namespace}.experimental.useUv`,
+  ];
+  return settings.some((s) => e.affectsConfiguration(s));
+}
 
-    // TODO: Remove these once `workspace/didChangeConfiguration` is supported in the server
+export function serverSettingsChanged(e: ConfigurationChangeEvent, namespace: string): boolean {
+  // If you add a new setting here, make sure to also add it to `SETTING_SUPPORTED_SINCE`.
+  const settings = [
     `${namespace}.configuration`,
     `${namespace}.configurationFile`,
     `${namespace}.diagnosticMode`,
     `${namespace}.disableLanguageServices`,
-    `${namespace}.experimental`,
     `${namespace}.inlayHints`,
     `${namespace}.completions`,
     `${namespace}.showSyntaxErrors`,
