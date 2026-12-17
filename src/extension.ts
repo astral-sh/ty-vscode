@@ -256,7 +256,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
           logger.debug(
             `Active Python environment for '${e.uri}' changed; sending didChangeConfiguration notification to the ty server.`,
           );
-          serverState.client.sendNotification(DidChangeConfigurationNotification.type, undefined);
+          await serverState.client.sendNotification(DidChangeConfigurationNotification.type, {
+            settings: null,
+          });
           return;
         }
 
