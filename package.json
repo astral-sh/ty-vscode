@@ -179,7 +179,7 @@
         },
         "ty.inlayHints.parameterTypes": {
           "default": true,
-          "markdownDescription": "Show inferred types for unannotated function parameters. Currently, ty shows these hints only for parameters supplied by pytest fixtures.",
+          "markdownDescription": "Whether to enable inlay hints for parameter types. Currently, ty shows these hints only for unannotated parameters supplied by pytest fixtures.",
           "scope": "resource",
           "type": "boolean"
         },
