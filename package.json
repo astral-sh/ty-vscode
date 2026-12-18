@@ -183,6 +183,12 @@
           "scope": "resource",
           "type": "boolean"
         },
+        "ty.inlayHints.returnTypes": {
+          "default": true,
+          "markdownDescription": "Show inferred return types in function signatures. To see these hints, set [`analysis.return-type-inference`](https://docs.astral.sh/ty/reference/configuration/#return-type-inference) to `\"always\"`.",
+          "scope": "resource",
+          "type": "boolean"
+        },
         "ty.completions.autoImport": {
           "default": true,
           "markdownDescription": "Whether to include auto-import code completions in ty.",
