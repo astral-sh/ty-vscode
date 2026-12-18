@@ -185,7 +185,7 @@
         },
         "ty.inlayHints.returnTypes": {
           "default": true,
-          "markdownDescription": "Show inferred return types in function signatures. To see these hints, set [`analysis.return-type-inference`](https://docs.astral.sh/ty/reference/configuration/#return-type-inference) to `\"always\"`.",
+          "markdownDescription": "Whether to enable inlay hints for return types. To see these hints, set [`analysis.return-type-inference`](https://docs.astral.sh/ty/reference/configuration/#return-type-inference) to `\"always\"`.",
           "scope": "resource",
           "type": "boolean"
         },
