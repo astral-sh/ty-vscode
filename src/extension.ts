@@ -10,7 +10,11 @@ import {
   PYTHON_ENVIRONMENTS_EXTENSION_ID,
 } from "./common/python";
 import { findBinaryPath, type ServerState, startServer, stopServer } from "./common/server";
-import { checkIfConfigurationChanged, getExtensionSettings } from "./common/settings";
+import {
+  getExtensionSettings,
+  serverSettingsChanged,
+  startupSettingsChanged,
+} from "./common/settings";
 import { loadServerDefaults } from "./common/setup";
 import { registerLanguageStatusItem } from "./common/status";
 import { getProjectRoot } from "./common/utilities";
@@ -268,9 +272,12 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     }),
 
     onDidChangeConfiguration(async (e: vscode.ConfigurationChangeEvent) => {
-      // TODO(dhruvmanila): Notify the server with `DidChangeConfigurationNotification` and let
-      // the server pull in the updated configuration.
-      if (checkIfConfigurationChanged(e, serverId)) {
+      // vscode-languageclient automatically notifies servers registered for the ty section.
+      if (
+        startupSettingsChanged(e, serverId) ||
+        (!serverState?.middleware.isDidChangeConfigurationRegistered() &&
+          serverSettingsChanged(e, serverId))
+      ) {
         logger.info("Restart server because configuration changed.");
         await requestRestart();
       }
